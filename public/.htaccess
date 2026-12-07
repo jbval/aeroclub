@@ -1,3 +1,25 @@
+<IfModule mod_headers.c>
+    # Autoriser le domaine courant
+    SetEnvIf Origin "^(https?://(www\.)?aeroclubdannonay\.org)$" AccessControlAllowOrigin=$0
+
+    # Ajouter d'autres domaines autorisés pour CORS
+    #SetEnvIf Origin "^(https?://(cloud\.)?aeroclubdannonay\.org)$" AccessControlAllowOrigin=$0
+
+
+    # Définir les headers CORS uniquement pour les domaines autorisés
+    Header set Access-Control-Allow-Origin "%{AccessControlAllowOrigin}e" env=AccessControlAllowOrigin
+    Header set Access-Control-Allow-Origin "%{AccessControlAllowOrigin}e" env=AccessControlAllowOrigin
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE" env=AccessControlAllowOrigin
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization" env=AccessControlAllowOrigin
+    Header set Access-Control-Allow-Credentials "true" env=AccessControlAllowOrigin
+    Header always set Content-Security-Policy "\
+        default-src 'self'; \
+        script-src 'self' 'unsafe-inline' 'unsafe-eval'; \
+        style-src 'self' 'unsafe-inline'; \
+        img-src 'self' data: https:; \
+        connect-src 'self' https://aeroclubdannonay.org https://www.aeroclubdannonay.org https://cloud.aeroclubdannonay.org https://spotair.mobi https://www.facebook.com; \
+        frame-src 'self' https://aeroclubdannonay.org https://www.aeroclubdannonay.org https://cloud.aeroclubdannonay.org https://spotair.mobi https://www.facebook.com;"
+</IfModule>
 <IfModule mod_rewrite.c>
   Options +FollowSymLinks
   RewriteEngine On
