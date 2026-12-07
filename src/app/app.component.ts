@@ -3,6 +3,7 @@ import {
   Component,
   OnInit,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import {
@@ -30,6 +31,7 @@ import {
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit {
