@@ -8,7 +8,7 @@ DirectorySlash Off
     # 1. REDIRECTION UNIQUE : Force HTTPS + www en un seul saut (évite les cascades)
     RewriteCond %{HTTPS} off [OR]
     RewriteCond %{HTTP_HOST} !^www\.aeroclubdannonay\.org$ [NC]
-    RewriteRule ^(.*)$ https://aeroclubdannonay.org [L,R=301]
+    RewriteRule ^(.*)$ https://www.aeroclubdannonay.org [L,R=301]
 
     # 2. ROUTAGE ANGULAR (SPA) :
     # On laisse passer uniquement les FICHIERS existants (-f), mais PAS les dossiers (-d)
