@@ -1,33 +1,41 @@
+# Désactive l'ajout automatique du "/" par Apache quand un dossier porte le même nom qu'une route Angular
+DirectorySlash Off
+
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+
+    # 1. REDIRECTION UNIQUE : Force HTTPS + www en un seul saut (évite les cascades)
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} !^www\.aeroclubdannonay\.org$ [NC]
+    RewriteRule ^(.*)$ https://aeroclubdannonay.org [L,R=301]
+
+    # 2. ROUTAGE ANGULAR (SPA) :
+    # On laisse passer uniquement les FICHIERS existants (-f), mais PAS les dossiers (-d)
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Toute autre route (y compris /aeroclub) est envoyée directement à Angular sans 301
+    RewriteRule ^ index.html [L]
+</IfModule>
 <IfModule mod_headers.c>
-    # Autoriser le domaine courant
-    SetEnvIf Origin "^(https?://(www\.)?aeroclubdannonay\.org)$" AccessControlAllowOrigin=$0
+    # 3. CORS (si des sous-domaines interrogent www.aeroclubdannonay.org)
+    SetEnvIf Origin "^https?://(www\.|cloud\.)?aeroclubdannonay\.org$" AccessControlAllowOrigin=$0
 
-    # Ajouter d'autres domaines autorisés pour CORS
-    #SetEnvIf Origin "^(https?://(cloud\.)?aeroclubdannonay\.org)$" AccessControlAllowOrigin=$0
+    Header always set Access-Control-Allow-Origin "%{AccessControlAllowOrigin}e" env=AccessControlAllowOrigin
+    Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE" env=AccessControlAllowOrigin
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization" env=AccessControlAllowOrigin
+    Header always set Access-Control-Allow-Credentials "true" env=AccessControlAllowOrigin
+    Header always set Vary "Origin"
 
-
-    # Définir les headers CORS uniquement pour les domaines autorisés
-    Header set Access-Control-Allow-Origin "%{AccessControlAllowOrigin}e" env=AccessControlAllowOrigin
-    Header set Access-Control-Allow-Origin "%{AccessControlAllowOrigin}e" env=AccessControlAllowOrigin
-    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE" env=AccessControlAllowOrigin
-    Header set Access-Control-Allow-Headers "Content-Type, Authorization" env=AccessControlAllowOrigin
-    Header set Access-Control-Allow-Credentials "true" env=AccessControlAllowOrigin
+    # 4. CSP : Autorise votre site à charger des iframes et requêtes JS vers les domaines externes
     Header always set Content-Security-Policy "\
         default-src 'self'; \
-        script-src 'self' 'unsafe-inline' 'unsafe-eval'; \
+        script-src 'self' 'unsafe-inline' 'unsafe-eval' https://facebook.net; \
         style-src 'self' 'unsafe-inline'; \
         img-src 'self' data: https:; \
-        connect-src 'self' https://aeroclubdannonay.org https://www.aeroclubdannonay.org https://cloud.aeroclubdannonay.org https://spotair.mobi https://www.facebook.com; \
-        frame-src 'self' https://aeroclubdannonay.org https://www.aeroclubdannonay.org https://cloud.aeroclubdannonay.org https://spotair.mobi https://www.facebook.com;"
+        font-src 'self' data: https:; \
+        connect-src 'self' https://aeroclubdannonay.org https://www.aeroclubdannonay.org https://cloud.aeroclubdannonay.org https://spotair.mobi https://www.spotair.mobi https://www.facebook.com; \
+        frame-src 'self' https://aeroclubdannonay.org https://www.aeroclubdannonay.org https://cloud.aeroclubdannonay.org https://spotair.mobi https://www.spotair.mobi https://www.facebook.com;"
 </IfModule>
-<IfModule mod_rewrite.c>
-  Options +FollowSymLinks
-  RewriteEngine On
 
-  # Redirection of requests to index.html
-  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f [OR]
-  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d
-  RewriteRule ^.*$ - [NC,L]
-  # Redirect all non-file routes to index.html
-  RewriteRule ^(?!.*\.).*$ index.html [NC,L]
-</IfModule>
