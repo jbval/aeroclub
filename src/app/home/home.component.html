@@ -13,7 +13,8 @@
     proposons des vols découverte, des vols d'initiation et des formations
     complètes au sein de notre école de pilotage homologuée pouvant vous amener
     vers un brevet de pilote privé d'avion LAPL, PPL et/ou une licence
-    d'<strong>U</strong>ltra <strong>L</strong>éger <strong>M</strong>otorisé multiaxe.
+    d'<strong>U</strong>ltra <strong>L</strong>éger <strong>M</strong>otorisé
+    multiaxe.
   </p>
 </section>
 <section class="sub-menus">
@@ -27,6 +28,7 @@
     <a [routerLink]="['/inscription']"><h4>Je suis déjà pilote</h4></a>
   </div>
 </section>
+
 <section class="social-container">
   <article>
     <h2>Caméra</h2>
@@ -37,6 +39,22 @@
         alt="Camera terrain"
       />
     }
+    <div class="meteo">
+      <h2>Météo du terrain</h2>
+      <div class="meteo-container">
+        <iframe
+          width="75"
+          height="75"
+          frameBorder="0"
+          src="https://www.spotair.mobi/widget/wind/meteo-france/26002003?mode=free_flight&unit=kts&name=true&quadrant=true&windValues=true&dark=false"
+        ></iframe>
+        <div class="card">
+          <a href="https://www.spotair.mobi/page/wind/meteo-france/26002003"
+            ><h4>Accéder à la Météo détaillé SpotAir©</h4></a
+          >
+        </div>
+      </div>
+    </div>
   </article>
   <aside>
     <h2>Actualités</h2>

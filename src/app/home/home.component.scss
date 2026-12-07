@@ -69,13 +69,15 @@ p.presentation {
     flex: 1 1;
     min-width: 200px;
   }
+
   aside {
     div {
       text-align: end;
     }
   }
 }
-.sub-menus {
+.sub-menus,
+.meteo-container {
   display: flex;
   gap: 1em;
   .card {
